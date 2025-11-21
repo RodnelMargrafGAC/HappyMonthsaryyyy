@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Admin Login</title>
+  <style>
+    body{display:flex;align-items:center;justify-content:center;height:100vh;font-family:Inter, system-ui, Arial;background:linear-gradient(135deg,#fff0f6,#ffeef6)}
+    .card{background:#fff;padding:28px;border-radius:12px;box-shadow:0 8px 30px rgba(0,0,0,0.08);width:320px}
+    h1{margin:0 0 12px;font-size:20px}
+    label{display:block;margin:10px 0 6px;font-size:13px}
+    input{width:100%;padding:10px;border-radius:8px;border:1px solid #eee;font-size:14px}
+    button{margin-top:14px;width:100%;padding:10px;border-radius:8px;border:none;background:#ff4f81;color:#fff;font-weight:600;cursor:pointer}
+    .hint{font-size:12px;color:#666;margin-top:8px;text-align:center}
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Admin Login</h1>
+    <form id="loginForm">
+      <label for="password">Password</label>
+      <input id="password" type="password" autocomplete="current-password" placeholder="Enter admin password" required />
+      <button type="submit">Sign in</button>
+      <div class="hint">Default password: <strong>admin123</strong></div>
+    </form>
+  </div>
+
+  <script>
+    // Simple client-side login for demo. This only stores a session flag in sessionStorage.
+    // For production, use real server-side authentication.
+    const form = document.getElementById('loginForm');
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const pwd = document.getElementById('password').value;
+      // default demo password
+      if (pwd === 'admin123') {
+        sessionStorage.setItem('isAdmin', '1');
+        // redirect to dashboard
+        window.location.href = 'admin-dashboard.html';
+      } else {
+        alert('Wrong password');
+      }
+    });
+  </script>
+</body>
+</html>
